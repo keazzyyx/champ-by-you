@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --champ: #65a30d;
+  --champ-bright: #84cc16;
+  --champ-dark: #4d7c0f;
+  --ink: #111827;
+  --ink-soft: #6b7280;
+  --panel: #f8f9fa;
+  --line: #e5e7eb;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Thin, light scrollbar for the configurator panel */
+.champ-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.champ-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.champ-scroll::-webkit-scrollbar-thumb {
+  background: rgba(17, 24, 39, 0.14);
+  border-radius: 9999px;
+}
+.champ-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 24, 39, 0.26);
+}
+
+/* Native colour input rendered as a clean circular swatch */
+input[type="color"].champ-swatch {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="color"].champ-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type="color"].champ-swatch::-webkit-color-swatch {
+  border: none;
+  border-radius: 9999px;
+}
+
+/* ----- Product stage ----- */
+.champ-stage svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Smooth colour morphing as users recolour zones */
+.champ-stage svg [fill] {
+  transition: fill 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interactive zones behave like a real configurator */
+.champ-stage svg [data-editable] {
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+.champ-stage svg .champ-hover {
+  filter: brightness(1.04)
+    drop-shadow(0 0 2px var(--champ-bright))
+    drop-shadow(0 0 2px var(--champ-bright));
+}
+.champ-stage svg .champ-selected {
+  filter: drop-shadow(0 0 1.4px var(--champ))
+    drop-shadow(0 0 2.6px var(--champ));
+}
+
+/* Realistic contact shadow that sits beneath the product */
+.champ-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 58%;
+  height: 38px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(17, 24, 39, 0.22),
+    rgba(17, 24, 39, 0) 70%
+  );
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+@keyframes champ-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.champ-fade {
+  animation: champ-fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

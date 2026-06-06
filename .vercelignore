@@ -1,0 +1,4 @@
+# Large design source files not needed for the deployed build
+*.ai
+LAYERED GLOVE.ai
+LAYERED PAD.ai
